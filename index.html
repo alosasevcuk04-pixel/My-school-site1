@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моя школа</title><style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  overflow-x: hidden;
+  background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.95)),
+              url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b');
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+header {
+  background: rgba(0,0,0,0.9);
+  padding: 20px;
+  text-align: center;
+}
+
+nav a {
+  color: #2ecc71;
+  margin: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+nav a:hover {
+  background: #2ecc71;
+  color: black;
+}
+
+#gameBtn{
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background:#2ecc71;
+  color:black;
+  border:none;
+  padding:10px 15px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+section { display:none; padding:25px; }
+.active { display:block; }
+
+.card {
+  background: rgba(0,0,0,0.7);
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.fact {
+  background: rgba(46,204,113,0.2);
+  padding: 10px;
+  border-left: 4px solid #2ecc71;
+  margin-top: 10px;
+}
+
+#game {
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:black;
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+}
+
+#target{
+  width:50px;
+  height:50px;
+  background:#2ecc71;
+  position:absolute;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+</style></head><body><button id="gameBtn" onclick="openGame()">🎮 Гра</button>
+
+<div id="game">
+  <h3>Натисни на кружок!</h3>
+  <p>Очки: <span id="score">0</span></p>
+  <div id="target"></div>
+  <br><br>
+  <button onclick="closeGame()">Закрити</button>
+</div><header>
+<h1>🏫 М’якотівська школа</h1>
+<nav>
+  <a onclick="show('about')">Про школу</a>
+  <a onclick="show('report')">Звіт директора</a>
+  <a onclick="show('education')">Навчання</a>
+  <a onclick="show('life')">Життя школи</a>
+  <a onclick="show('management')">Управління</a>
+</nav>
+</header><section id="about" class="active">
+<h2>📘 Загальна інформація</h2>
+<div class="card">
+<p>М’якотівська ЗОШ І–ІІІ ступенів — сучасний навчальний заклад, який забезпечує якісну освіту для учнів.</p>
+<p>Основна мета школи — розвиток особистості, формування знань та підготовка до життя.</p>
+<div class="fact">💡 У школі навчалося 103 учні, працює 22 вчителі.</div>
+</div>
+</section><section id="report">
+<h2>📄 Звіт директора</h2>
+<div class="card">
+<p>Школа працює відповідно до законів України та забезпечує якісний навчальний процес.</p>
+<ul>
+<li>Проведено перевірки навчання</li>
+<li>Організовано харчування</li>
+<li>Підготовка до ДПА і ЗНО</li>
+<li>Контроль знань учнів</li>
+</ul>
+<div class="fact">⭐ Учні отримували призові місця в конкурсах.</div>
+</div>
+</section><section id="education">
+<h2>📚 Навчальний процес</h2>
+<div class="card">
+<p>Навчання поділяється на рівні:</p>
+<ul>
+<li>1–4 класи — початковий рівень</li>
+<li>5–9 класи — базова освіта</li>
+<li>10–11 класи — старша школа</li>
+</ul>
+<p>Використовуються сучасні методи навчання.</p>
+</div>
+</section><section id="life">
+<h2>🎉 Життя школи</h2>
+<div class="card">
+<ul>
+<li>Свято осені 🍁</li>
+<li>День вишиванки</li>
+<li>Спортивні змагання</li>
+<li>Екскурсії до Львова</li>
+</ul>
+<div class="fact">⭐ Активна участь у конкурсах та заходах.</div>
+</div>
+</section><section id="management">
+<h2>🏛 Управління школою</h2>
+<div class="card">
+<p>Управління здійснюється разом із педагогами, батьками та учнями.</p>
+<p>Функціонує учнівське самоврядування та проводиться виховна робота.</p>
+</div>
+</section><script>
+function show(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+let score=0;
+const target=document.getElementById('target');
+
+function moveTarget(){
+  target.style.top=Math.random()*200+'px';
+  target.style.left=Math.random()*200+'px';
+}
+
+target.onclick=()=>{
+  score++;
+  document.getElementById('score').innerText=score;
+  moveTarget();
+}
+
+function openGame(){
+  document.getElementById('game').style.display='block';
+  moveTarget();
+}
+
+function closeGame(){
+  document.getElementById('game').style.display='none';
+}
+</script></body>
+</html>
